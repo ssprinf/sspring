@@ -3,76 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ECEEF0">
+<meta name="description" content="종이 질감, 코팅, 색상과 가정용·인쇄소 프린터(CMYK·UV·박 가공)의 실제 인쇄 결과를 비교하는 프리프레스 미리보기 시뮬레이터">
 <title>종이·프린터 인쇄 미리보기 시뮬레이터</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314171A'/%3E%3Ccircle cx='11.5' cy='11.5' r='4.2' fill='%2300AEEF'/%3E%3Ccircle cx='20.5' cy='11.5' r='4.2' fill='%23EC008C'/%3E%3Ccircle cx='11.5' cy='20.5' r='4.2' fill='%23FFF200'/%3E%3Ccircle cx='20.5' cy='20.5' r='4.2' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --card-soft: #f8fafc;
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
-    --text: #0f172a;
-    --muted: #475569;
-    --subtle: #64748b;
-    --primary: #2563eb;
-    --primary-bg: #eff6ff;
-    --primary-border: #93c5fd;
-    --shop: #7c3aed;
-    --shop-bg: #f5f3ff;
-    --shop-border: #c4b5fd;
-    --ok: #15803d;
-    --ok-bg: #f0fdf4;
-    --ok-border: #bbf7d0;
-    --warn: #b45309;
-    --warn-bg: #fffbeb;
-    --warn-border: #fde68a;
-    --bad: #b91c1c;
-    --bad-bg: #fef2f2;
-    --bad-border: #fecaca;
-    --radius: 14px;
-    --radius-sm: 10px;
+    color-scheme: light;
+    /* Pre-Press Neutral Proofing Studio Palette
+       (중성 회색 배경을 사용해 종이·잉크 색상 지각 왜곡을 방지) */
+    --bg: #ECEEF0;
+    --card: #FFFFFF;
+    --card-soft: #F5F6F8;
+    --card-inset: #EAECEF;
+    --border: #DCE0E5;
+    --border-strong: #C2C8D0;
+    --text: #14171A;
+    --muted: #4A525D;
+    --subtle: #66707D;
+
+    /* Process Ink Accents (CMYK 기반) */
+    --primary: #006EA8;
+    --primary-hover: #005A8A;
+    --primary-bg: #EBF5FB;
+    --primary-border: #8CC9E8;
+    --shop: #AD1A63;
+    --shop-bg: #FDF0F6;
+    --shop-border: #E8A6C7;
+    --foil: #9A640E;
+    --foil-bg: #FDF7E7;
+    --foil-border: #E5C16C;
+
+    /* Semantic Status */
+    --ok: #146C38;
+    --ok-bg: #ECF9F1;
+    --ok-border: #A8DFBE;
+    --warn: #9E4C0A;
+    --warn-bg: #FEF6E9;
+    --warn-border: #F2CE91;
+    --bad: #B42318;
+    --bad-bg: #FDF1F0;
+    --bad-border: #F4B8B4;
+
+    /* Proofing Light-Table Dark Bezel */
+    --booth-bg: #181B1F;
+    --booth-surface: #22262C;
+    --booth-border: #323842;
+
+    /* Disciplined Radii Hierarchy */
+    --radius-lg: 12px;
+    --radius: 10px;
+    --radius-sm: 7px;
+    --radius-xs: 5px;
     --sticky-h: 150px;
+    --focus-ring: 0 0 0 2.5px #FFFFFF, 0 0 0 4.5px var(--primary);
   }
 
   *, *::before, *::after { box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: rgba(0, 110, 168, 0.14);
+  }
 
   body {
     margin: 0;
     padding: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "맑은 고딕", sans-serif;
-    line-height: 1.5;
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   button, input, select {
     font-family: inherit;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  a:focus-visible,
+  [tabindex]:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    position: relative;
+    z-index: 2;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--card-inset);
+    color: var(--text);
+    padding: 1px 5px;
+    border-radius: 4px;
   }
 
   .hidden { display: none !important; }
 
+  .skip-link {
+    position: fixed;
+    top: -48px;
+    left: 14px;
+    z-index: 200;
+    background: var(--text);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus {
+    top: 10px;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
   .wrap {
-    max-width: 1180px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 14px;
+    padding: 0 18px;
   }
 
   /* =========================================================================
-     유일한 상단 고정 바 (#stickyTopBar) - 스크롤 걸림 ZERO 설계
+     유일한 상단 고정 바 (#stickyTopBar) - 프리프레스 컨트롤 콘솔
      ========================================================================= */
   #stickyTopBar {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-bottom: 1.5px solid var(--border-strong);
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-    padding: 7px 0;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-strong);
+    box-shadow: 0 1px 3px rgba(20, 23, 26, 0.05);
+    padding: 9px 0;
   }
   #stickyTopBar.is-unpinned {
     position: relative;
@@ -83,131 +157,152 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
   }
   .brand-area {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
+    min-width: 0;
   }
   .brand-logo {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    background: var(--text);
     color: #fff;
-    font-weight: 900;
-    font-size: 14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   }
   .brand-title {
     margin: 0;
-    font-size: 15px;
+    font-size: 15.5px;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    text-wrap: balance;
   }
   .summary-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 5px;
   }
   .summary-pill {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 650;
+    padding: 2px 9px;
     border-radius: 999px;
     background: var(--card-soft);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border);
     color: var(--muted);
+    letter-spacing: -0.01em;
   }
   .summary-pill.foil-pill {
-    background: #fef3c7;
-    border-color: #f59e0b;
-    color: #92400e;
+    background: var(--foil-bg);
+    border-color: var(--foil-border);
+    color: var(--foil);
   }
 
   .topbar-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
+    gap: 6px;
   }
   .top-act-btn {
     border: 1px solid var(--border-strong);
     background: #fff;
     color: var(--text);
-    border-radius: 8px;
-    padding: 5px 9px;
+    border-radius: var(--radius-sm);
+    padding: 5px 10px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.14s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
   }
-  .top-act-btn:hover { background: var(--card-soft); }
+  .top-act-btn:hover {
+    background: var(--card-soft);
+    border-color: var(--text);
+  }
   .top-act-btn.is-active {
     background: var(--primary-bg);
     border-color: var(--primary);
     color: var(--primary);
   }
   .top-act-btn.warn-btn {
-    background: #fff7ed;
-    border-color: #fdba74;
-    color: #c2410c;
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn);
+  }
+  .top-act-btn.warn-btn:hover {
+    background: #FDECD0;
+    border-color: var(--warn);
   }
   .top-act-btn.rgb-btn {
-    background: #fdf4ff;
-    border-color: #e879f9;
-    color: #86198f;
+    background: var(--shop-bg);
+    border-color: var(--shop-border);
+    color: var(--shop);
+  }
+  .top-act-btn.rgb-btn:hover {
+    background: #FADCEB;
+    border-color: var(--shop);
   }
   .top-act-btn.preview-btn {
-    background: #0f172a;
-    border-color: #0f172a;
+    background: var(--text);
+    border-color: var(--text);
     color: #fff;
+  }
+  .top-act-btn.preview-btn:hover {
+    background: #2B3038;
+    border-color: #2B3038;
   }
 
   .topbar-body {
-    margin-top: 7px;
-    padding-top: 7px;
+    margin-top: 8px;
+    padding-top: 8px;
     border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 6px;
     max-height: 55vh;
     overflow-y: auto;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
   .topbar-body.is-collapsed { display: none; }
 
   .menu-row {
     display: grid;
-    grid-template-columns: 98px minmax(0, 1fr);
+    grid-template-columns: 102px minmax(0, 1fr);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
     background: #fff;
   }
   .menu-label {
     background: var(--card-soft);
     border-right: 1px solid var(--border);
-    padding: 6px 8px;
+    padding: 6px 10px;
     font-size: 12px;
     font-weight: 800;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     color: var(--text);
+    letter-spacing: -0.015em;
   }
   .num-dot {
-    width: 17px;
-    height: 17px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    background: #0f172a;
+    background: var(--text);
     color: #fff;
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 800;
+    font-variant-numeric: tabular-nums;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -218,6 +313,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
+    min-width: 0;
   }
 
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
@@ -225,36 +321,36 @@
   .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
 
   .submenu-box {
-    background: #f8fafc;
-    border: 1px dashed var(--border-strong);
-    border-radius: 8px;
-    padding: 5px 6px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: 5px 7px;
     display: flex;
     flex-direction: column;
     gap: 5px;
   }
   .submenu-line {
     display: grid;
-    grid-template-columns: 82px minmax(0, 1fr);
+    grid-template-columns: 78px minmax(0, 1fr);
     align-items: center;
     gap: 6px;
   }
   .submenu-tag {
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 750;
     color: var(--muted);
     white-space: nowrap;
   }
   .submenu-tag.shop { color: var(--shop); }
-  .submenu-tag.foil { color: #b45309; }
+  .submenu-tag.foil { color: var(--foil); }
 
   .menu-btn {
     border: 1px solid var(--border-strong);
     background: #fff;
     color: var(--text);
-    border-radius: 8px;
-    padding: 5px 7px;
-    min-height: 31px;
+    border-radius: var(--radius-xs);
+    padding: 5px 8px;
+    min-height: 32px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -263,9 +359,12 @@
     justify-content: center;
     gap: 5px;
     text-align: center;
-    transition: all 0.12s ease;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
   }
-  .menu-btn:hover { border-color: var(--primary); background: #f8fafc; }
+  .menu-btn:hover {
+    border-color: var(--text);
+    background: var(--card-soft);
+  }
   .menu-btn.is-active {
     background: var(--primary-bg);
     border-color: var(--primary);
@@ -279,18 +378,18 @@
     box-shadow: inset 0 0 0 1px var(--shop);
   }
   .menu-btn.is-active-foil {
-    background: #fffbeb;
-    border-color: #d97706;
-    color: #92400e;
-    box-shadow: inset 0 0 0 1px #d97706;
+    background: var(--foil-bg);
+    border-color: var(--foil);
+    color: var(--foil);
+    box-shadow: inset 0 0 0 1px var(--foil);
   }
   .menu-btn .sub-txt {
     font-size: 10.5px;
     font-weight: 500;
     color: var(--subtle);
   }
-  .menu-btn.is-active .sub-txt { color: #1d4ed8; }
-  .menu-btn.is-active-shop .sub-txt { color: #6d28d9; }
+  .menu-btn.is-active .sub-txt { color: var(--primary-hover); }
+  .menu-btn.is-active-shop .sub-txt { color: #8B124F; }
 
   .quality-shop-note {
     font-size: 12px;
@@ -298,8 +397,8 @@
     color: var(--shop);
     background: var(--shop-bg);
     border: 1px solid var(--shop-border);
-    border-radius: 8px;
-    padding: 5px 10px;
+    border-radius: var(--radius-xs);
+    padding: 6px 10px;
   }
 
   /* Foil dots */
@@ -309,7 +408,7 @@
     border-radius: 50%;
     display: inline-block;
     flex-shrink: 0;
-    border: 1px solid rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(20, 23, 26, 0.25);
   }
   .foil-red { background: linear-gradient(135deg, #7f1d1d, #ef4444, #fecaca, #b91c1c); }
   .foil-gold { background: linear-gradient(135deg, #92400e, #f59e0b, #fef08a, #b45309); }
@@ -318,78 +417,113 @@
   .foil-green { background: linear-gradient(135deg, #064e3b, #10b981, #a7f3d0, #047857); }
 
   /* =========================================================================
-     메인 레이아웃 & 탭 바
+     메인 레이아웃 & 세그먼트 탭 바
      ========================================================================= */
   main.main-wrap {
-    padding: 14px 0 60px;
+    padding: 16px 0 64px;
   }
 
   .anchor-target {
-    scroll-margin-top: calc(var(--sticky-h) + 12px);
+    scroll-margin-top: calc(var(--sticky-h) + 14px);
   }
 
   .main-tabs {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 14px;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 16px;
+    padding: 5px;
+    background: var(--card-inset);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
+  .main-tabs::-webkit-scrollbar { display: none; }
+
   .tab-btn {
-    border: 1.5px solid var(--border-strong);
-    background: #fff;
+    border: 1px solid transparent;
+    background: transparent;
     color: var(--muted);
-    border-radius: 10px;
-    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    padding: 8px 13px;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.14s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
   }
-  .tab-btn:hover { border-color: var(--primary); color: var(--text); }
+  .tab-btn:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.65);
+  }
   .tab-btn.is-active {
-    background: #0f172a;
-    border-color: #0f172a;
-    color: #fff;
+    background: #fff;
+    border-color: var(--border-strong);
+    color: var(--text);
+    font-weight: 800;
+    box-shadow: 0 1px 3px rgba(20, 23, 26, 0.08);
   }
 
+  /* =========================================================================
+     작업 시트 카드 (절제된 헤어라인 구조)
+     ========================================================================= */
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    padding: 18px 20px;
     margin-bottom: 14px;
   }
   .card-title {
     margin: 0 0 10px;
     font-size: 15.5px;
     font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
+    text-wrap: balance;
   }
   .step-badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }
   .step-pill {
-    background: #0f172a;
+    background: var(--text);
     color: #fff;
     font-size: 11px;
     font-weight: 800;
+    font-variant-numeric: tabular-nums;
     padding: 2px 8px;
-    border-radius: 999px;
+    border-radius: 4px;
+    letter-spacing: 0.01em;
   }
   .helper-txt {
-    margin: 0 0 10px;
-    font-size: 12.5px;
+    margin: 0 0 12px;
+    font-size: 13px;
     color: var(--muted);
+    max-width: 78ch;
   }
 
   /* Scenarios */
+  .scenario-card {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 16px;
+    margin-bottom: 14px;
+  }
+  .scenario-card .card-title {
+    font-size: 13.5px;
+    margin-bottom: 9px;
+    color: var(--muted);
+  }
   .scenario-bar {
     display: flex;
     flex-wrap: wrap;
@@ -397,14 +531,14 @@
   }
   .scenario-btn {
     border: 1px solid var(--border-strong);
-    background: var(--card-soft);
+    background: #fff;
     color: var(--text);
     border-radius: 999px;
-    padding: 6px 11px;
+    padding: 5px 11px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 650;
     cursor: pointer;
-    transition: all 0.14s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
   }
   .scenario-btn:hover {
     background: var(--primary-bg);
@@ -424,18 +558,21 @@
     gap: 8px;
   }
   .opt-card {
-    border: 1.5px solid var(--border-strong);
+    border: 1px solid var(--border-strong);
     background: #fff;
-    border-radius: 10px;
-    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    padding: 10px 11px;
     text-align: left;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 10px;
-    transition: all 0.14s ease;
+    transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
   }
-  .opt-card:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+  .opt-card:hover:not(:disabled) {
+    border-color: var(--text);
+    background: var(--card-soft);
+  }
   .opt-card.is-active {
     border-color: var(--primary);
     background: var(--primary-bg);
@@ -444,28 +581,29 @@
   .opt-card:disabled {
     opacity: 0.45;
     cursor: not-allowed;
-    background: #f1f5f9;
+    background: var(--card-soft);
   }
   .opt-card strong {
     display: block;
     font-size: 13px;
+    font-weight: 750;
     color: var(--text);
   }
   .opt-card small {
     display: block;
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--muted);
     margin-top: 2px;
   }
 
   .tex-thumb {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-xs);
     border: 1px solid var(--border-strong);
     flex-shrink: 0;
   }
-  .tex-smooth { background: linear-gradient(135deg, #ffffff, #f1f5f9); }
+  .tex-smooth { background: linear-gradient(135deg, #ffffff, #eceef0); }
   .tex-kraft {
     background:
       radial-gradient(#78350f 0.8px, transparent 0.8px) 0 0 / 7px 7px,
@@ -474,22 +612,22 @@
   }
   .tex-watercolor {
     background:
-      radial-gradient(circle at 30% 30%, rgba(148,163,184,0.35), transparent 55%) 0 0 / 6px 6px,
+      radial-gradient(circle at 30% 30%, rgba(148,163,184,0.38), transparent 55%) 0 0 / 6px 6px,
       radial-gradient(circle at 70% 70%, rgba(100,116,139,0.28), transparent 55%) 3px 3px / 6px 6px,
       #f8fafc;
   }
   .tex-linen {
     background:
-      repeating-linear-gradient(0deg, rgba(100,116,139,0.16) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(90deg, rgba(100,116,139,0.16) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(0deg, rgba(100,116,139,0.18) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(100,116,139,0.18) 0 1px, transparent 1px 4px),
       #f8fafc;
   }
 
   .inline-notice {
-    margin-top: 8px;
-    padding: 8px 10px;
-    border-radius: 9px;
-    font-size: 12px;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
     font-weight: 600;
     display: flex;
     align-items: center;
@@ -497,68 +635,73 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-  .notice-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
-  .notice-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
-  .notice-bad  { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
-  .notice-ok   { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+  .notice-info { background: var(--primary-bg); border: 1px solid var(--primary-border); color: #0B4D75; }
+  .notice-warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); }
+  .notice-bad  { background: var(--bad-bg); border: 1px solid var(--bad-border); color: var(--bad); }
+  .notice-ok   { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok); }
 
   .mini-action-btn {
     border: 1px solid currentColor;
     background: #fff;
     color: inherit;
-    border-radius: 6px;
-    padding: 3px 8px;
+    border-radius: var(--radius-xs);
+    padding: 4px 9px;
     font-size: 11.5px;
-    font-weight: 800;
+    font-weight: 750;
     cursor: pointer;
+    transition: background-color 0.12s ease;
   }
+  .mini-action-btn:hover { background: rgba(255, 255, 255, 0.72); }
 
-  /* Color Swatches */
+  /* Color Swatches (인쇄소 색견본칩 스타일) */
   .swatch-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
     gap: 6px;
   }
   .swatch-btn {
-    border: 1.5px solid var(--border);
+    border: 1px solid var(--border);
     background: #fff;
-    border-radius: 8px;
-    padding: 5px 4px;
+    border-radius: var(--radius-xs);
+    padding: 4px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     gap: 4px;
-    transition: all 0.12s ease;
+    transition: border-color 0.12s ease, transform 0.12s ease, box-shadow 0.12s ease;
   }
-  .swatch-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .swatch-btn:hover {
+    border-color: var(--text);
+    transform: translateY(-1px);
+  }
   .swatch-btn.is-active {
     border-color: var(--primary);
     background: var(--primary-bg);
-    box-shadow: inset 0 0 0 1px var(--primary);
+    box-shadow: 0 0 0 1.5px var(--primary);
   }
   .swatch-chip {
     width: 100%;
-    height: 22px;
-    border-radius: 5px;
-    border: 1px solid rgba(15, 23, 42, 0.15);
+    height: 24px;
+    border-radius: 3px;
+    border: 1px solid rgba(20, 23, 26, 0.14);
   }
   .swatch-name {
     font-size: 10.5px;
     font-weight: 700;
     color: var(--text);
+    text-align: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 100%;
   }
 
   .custom-color-bar {
     margin-top: 10px;
-    padding: 8px 10px;
+    padding: 8px 11px;
     background: var(--card-soft);
     border: 1px solid var(--border);
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -570,24 +713,24 @@
     width: 34px;
     height: 26px;
     border: 1px solid var(--border-strong);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     padding: 1px;
     cursor: pointer;
     background: #fff;
   }
 
   .foil-panel {
-    background: #fffbeb;
-    border: 1.5px solid #fcd34d;
-    border-radius: 10px;
-    padding: 10px;
-    margin-bottom: 10px;
+    background: var(--foil-bg);
+    border: 1px solid var(--foil-border);
+    border-radius: var(--radius-sm);
+    padding: 11px 12px;
+    margin-bottom: 12px;
   }
   .foil-panel-title {
     font-size: 12.5px;
     font-weight: 800;
-    color: #92400e;
-    margin-bottom: 7px;
+    color: var(--foil);
+    margin-bottom: 8px;
   }
 
   .form-row {
@@ -598,7 +741,7 @@
   .field-box {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
   }
   .field-box label {
     font-size: 12px;
@@ -610,69 +753,128 @@
   .field-box input[type="password"],
   .field-box select {
     border: 1px solid var(--border-strong);
-    border-radius: 8px;
-    padding: 7px 9px;
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
     font-size: 13px;
-    background: #fff;
+    background-color: #fff;
     color: var(--text);
+    transition: border-color 0.14s ease;
+  }
+  .field-box input:hover,
+  .field-box select:hover {
+    border-color: var(--subtle);
+  }
+  input[type="range"] {
+    accent-color: var(--primary);
+    cursor: pointer;
   }
 
   .check-line {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 10px;
-    padding-top: 10px;
+    gap: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
     border-top: 1px solid var(--border);
   }
   .check-label {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    font-weight: 700;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .check-label input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
     cursor: pointer;
   }
 
   /* =========================================================================
-     최하단 미리보기 + 빠른 리모컨 + 반반 슬라이더
+     핵심 하이라이트: 인쇄 감리 라이트테이블 (#previewSection)
      ========================================================================= */
   .preview-shell {
-    border: 2px solid #0f172a;
-    background: #fff;
-    border-radius: 16px;
-    padding: 16px;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(20, 23, 26, 0.08);
+  }
+  .preview-header {
+    background: var(--booth-bg);
+    color: #F3F5F7;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--booth-border);
+  }
+  .preview-header-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .crop-mark {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid #00AEEF;
+    border-left: 2px solid #00AEEF;
+    opacity: 0.9;
+  }
+  .preview-header .badge-info {
+    background: rgba(0, 174, 239, 0.16);
+    color: #7AD6FA;
+    border-color: rgba(0, 174, 239, 0.4);
+  }
+  .preview-body {
+    padding: 16px 20px 20px;
   }
 
   .quick-remote {
     background: var(--card-soft);
-    border: 1px solid var(--border-strong);
-    border-radius: 11px;
-    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
     margin-bottom: 12px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
     gap: 8px;
   }
   .remote-item {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
+    min-width: 0;
   }
   .remote-item label {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: var(--subtle);
+    font-size: 11px;
+    font-weight: 750;
+    color: var(--muted);
   }
   .remote-item select {
     border: 1px solid var(--border-strong);
-    border-radius: 7px;
-    padding: 5px 6px;
+    border-radius: var(--radius-xs);
+    padding: 6px 7px;
     font-size: 12px;
-    font-weight: 700;
-    background: #fff;
+    font-weight: 650;
+    background-color: #fff;
     color: var(--text);
+    width: 100%;
+  }
+  .remote-item select:disabled {
+    opacity: 0.5;
+    background-color: var(--card-inset);
+    cursor: not-allowed;
   }
 
   .preview-toolbar {
@@ -692,38 +894,44 @@
     border: 1px solid var(--border-strong);
     background: #fff;
     color: var(--text);
-    border-radius: 8px;
-    padding: 6px 10px;
+    border-radius: var(--radius-xs);
+    padding: 6px 11px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .tool-btn:hover {
+    background: var(--card-soft);
+    border-color: var(--text);
   }
   .tool-btn.is-active {
-    background: #0f172a;
-    border-color: #0f172a;
+    background: var(--text);
+    border-color: var(--text);
     color: #fff;
   }
 
   .slider-inline {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     font-size: 12px;
     font-weight: 700;
     background: var(--card-soft);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-xs);
     padding: 4px 10px;
   }
 
-  /* Split Comparison Stage */
+  /* Proofing Light-Table Split Stage (어두운 감리 프레임으로 색감·명암 정밀 비교) */
   .stage-box {
     position: relative;
     width: 100%;
-    background: #cbd5e1;
-    border-radius: 12px;
+    background: var(--booth-bg);
+    padding: 10px;
+    border-radius: var(--radius);
     overflow: hidden;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--booth-border);
     user-select: none;
     touch-action: pan-y;
   }
@@ -732,8 +940,11 @@
     width: 100%;
     aspect-ratio: 16 / 10;
     min-height: 270px;
-    max-height: 500px;
+    max-height: 520px;
     cursor: ew-resize;
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+    background: #2B3038;
   }
   .split-container canvas {
     position: absolute;
@@ -749,21 +960,24 @@
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 11.5px;
-    font-weight: 800;
-    background: rgba(15, 23, 42, 0.82);
+    font-weight: 750;
+    background: rgba(20, 23, 26, 0.84);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
     pointer-events: none;
   }
   .split-tag.left { left: 10px; }
-  .split-tag.right { right: 10px; background: rgba(37, 99, 235, 0.9); }
+  .split-tag.right { right: 10px; background: rgba(0, 110, 168, 0.92); }
 
   .split-divider {
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 3px;
+    width: 2.5px;
     background: #fff;
-    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.55);
     z-index: 6;
     transform: translateX(-50%);
     pointer-events: none;
@@ -773,17 +987,17 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: #0f172a;
+    background: var(--text);
     color: #fff;
-    border: 2.5px solid #fff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    border: 2px solid #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 900;
   }
 
@@ -792,10 +1006,10 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-top: 8px;
-    padding: 8px 10px;
+    margin-top: 10px;
+    padding: 8px 12px;
     background: var(--card-soft);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border);
   }
   .split-controls input[type="range"] { flex: 1; min-width: 140px; }
@@ -806,17 +1020,17 @@
     gap: 10px;
   }
   .sbs-pane {
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
+    border: 1px solid var(--booth-border);
+    border-radius: var(--radius-sm);
     overflow: hidden;
-    background: #cbd5e1;
+    background: var(--booth-bg);
   }
   .sbs-head {
-    background: #0f172a;
-    color: #fff;
+    background: var(--booth-surface);
+    color: #F3F5F7;
     font-size: 12px;
-    font-weight: 800;
-    padding: 6px 10px;
+    font-weight: 750;
+    padding: 7px 11px;
   }
   .sbs-head.print { background: var(--primary); }
   .sbs-pane canvas, .single-stage canvas {
@@ -825,23 +1039,32 @@
     display: block;
   }
   .single-stage {
-    border: 1px solid var(--border-strong);
-    border-radius: 10px;
+    border: 1px solid var(--booth-border);
+    border-radius: var(--radius-sm);
     overflow: hidden;
-    background: #cbd5e1;
+    background: var(--booth-bg);
+    padding: 10px;
   }
+  .single-stage canvas { border-radius: var(--radius-xs); }
 
   /* Diagnostics */
+  .diag-section-title {
+    margin: 16px 0 6px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.015em;
+  }
   .diag-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
     gap: 10px;
-    margin-top: 10px;
+    margin-top: 8px;
   }
   .diag-card {
     border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    padding: 12px 13px;
     background: var(--card-soft);
   }
   .diag-head {
@@ -849,15 +1072,17 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
   }
-  .diag-head strong { font-size: 13px; }
+  .diag-head strong { font-size: 13px; color: var(--text); }
   .badge {
     display: inline-block;
     padding: 2px 8px;
     border-radius: 999px;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .badge-ok   { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
   .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
@@ -865,9 +1090,9 @@
   .badge-info { background: var(--primary-bg); color: var(--primary); border: 1px solid var(--primary-border); }
   .diag-card p {
     margin: 0;
-    font-size: 12px;
+    font-size: 12.5px;
     color: var(--muted);
-    line-height: 1.5;
+    line-height: 1.55;
   }
 
   /* =========================================================================
@@ -880,15 +1105,15 @@
   }
   .venn-card {
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
+    border-radius: var(--radius);
+    padding: 16px;
     background: var(--card-soft);
     text-align: center;
   }
   .wheel-layout {
     display: grid;
     grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
-    gap: 16px;
+    gap: 18px;
     align-items: center;
   }
   .wheel-canvas-wrap {
@@ -903,35 +1128,40 @@
   }
   .shock-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
     gap: 8px;
     margin-top: 10px;
   }
   .shock-card {
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px;
+    border-radius: var(--radius-sm);
+    padding: 9px;
     background: #fff;
     cursor: pointer;
     text-align: left;
+    transition: border-color 0.14s ease, transform 0.12s ease;
   }
-  .shock-card:hover { border-color: var(--primary); }
+  .shock-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
   .shock-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    height: 30px;
-    border-radius: 6px;
+    height: 32px;
+    border-radius: var(--radius-xs);
     overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.12);
-    margin-bottom: 5px;
+    border: 1px solid rgba(20, 23, 26, 0.14);
+    margin-bottom: 6px;
   }
 
   /* =========================================================================
      주의사항 · 이미지/PDF 테스트기 · 저작권 탭
      ========================================================================= */
   .bleed-stage {
-    background: #e2e8f0;
-    border-radius: 12px;
+    background: var(--card-inset);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     padding: 18px;
     display: flex;
     flex-direction: column;
@@ -939,86 +1169,95 @@
     gap: 10px;
   }
   .drop-zone {
-    border: 2px dashed var(--primary);
-    background: #eff6ff;
-    border-radius: 12px;
-    padding: 16px;
+    border: 1.5px dashed var(--primary);
+    background: var(--primary-bg);
+    border-radius: var(--radius);
+    padding: 20px 16px;
     text-align: center;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
   }
-  .drop-zone.is-drag { background: #dbeafe; border-color: #1d4ed8; }
+  .drop-zone.is-drag { background: #D7ECF8; border-color: var(--primary-hover); }
 
   .upload-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 12px;
   }
   .primary-btn {
     border: none;
     background: var(--primary);
     color: #fff;
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
     padding: 8px 14px;
     font-size: 13px;
-    font-weight: 800;
+    font-weight: 750;
     cursor: pointer;
+    transition: background-color 0.14s ease;
   }
-  .primary-btn:hover { background: #1d4ed8; }
+  .primary-btn:hover { background: var(--primary-hover); }
   .secondary-btn {
     border: 1px solid var(--border-strong);
     background: #fff;
     color: var(--text);
-    border-radius: 9px;
-    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    padding: 8px 13px;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+  .secondary-btn:hover {
+    background: var(--card-soft);
+    border-color: var(--text);
   }
 
   .api-box {
-    margin-top: 10px;
-    padding: 12px;
+    margin-top: 12px;
+    padding: 14px;
     background: #fff;
     border: 1px solid var(--border-strong);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     text-align: left;
   }
 
   .info-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
     gap: 10px;
   }
   .info-item {
     border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 12px;
+    border-radius: var(--radius-sm);
+    padding: 14px;
     background: var(--card-soft);
   }
   .info-item h4 {
     margin: 0 0 6px;
     font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text);
   }
   .info-item p, .info-item li {
     margin: 0;
     font-size: 12.5px;
     color: var(--muted);
+    line-height: 1.55;
   }
   .info-item ul {
-    margin: 6px 0 0;
+    margin: 7px 0 0;
     padding-left: 16px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
   }
 
   /* Tables */
   .table-wrap {
     overflow-x: auto;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
   }
   table.data-table {
     width: 100%;
@@ -1027,11 +1266,13 @@
     min-width: 620px;
   }
   table.data-table th, table.data-table td {
-    padding: 9px 10px;
+    padding: 10px 12px;
     border-bottom: 1px solid var(--border);
     text-align: left;
     vertical-align: top;
+    line-height: 1.55;
   }
+  table.data-table tr:last-child td { border-bottom: none; }
   table.data-table th {
     background: var(--card-soft);
     font-weight: 800;
@@ -1046,14 +1287,21 @@
   }
   .chk-item {
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
     background: #fff;
     display: flex;
     align-items: flex-start;
-    gap: 8px;
+    gap: 9px;
     cursor: pointer;
     font-size: 12.5px;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .chk-item:hover { border-color: var(--border-strong); background: var(--card-soft); }
+  .chk-item input[type="checkbox"] {
+    margin-top: 2px;
+    accent-color: var(--ok);
+    flex-shrink: 0;
   }
   .chk-item.is-done {
     background: var(--ok-bg);
@@ -1065,21 +1313,26 @@
   /* Swatch comparison tab */
   .cmp-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
     gap: 10px;
   }
   .cmp-card {
-    border: 1.5px solid var(--border);
-    border-radius: 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
     overflow: hidden;
     background: #fff;
     cursor: pointer;
     text-align: left;
     padding: 0;
+    transition: border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
   }
-  .cmp-card:hover { border-color: var(--primary); }
+  .cmp-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(20, 23, 26, 0.08);
+  }
   .cmp-sample {
-    height: 68px;
+    height: 70px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1089,13 +1342,28 @@
     letter-spacing: -0.02em;
   }
   .cmp-meta {
-    padding: 8px 9px;
+    padding: 8px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 4px;
     font-size: 12px;
     font-weight: 700;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Footer */
+  .site-footer {
+    margin-top: 28px;
+    padding: 16px 0 8px;
+    border-top: 1px solid var(--border-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--subtle);
   }
 
   /* Toast message (alert() 대체) */
@@ -1103,8 +1371,8 @@
     position: fixed;
     left: 50%;
     bottom: 22px;
-    transform: translateX(-50%) translateY(20px);
-    background: rgba(15, 23, 42, 0.94);
+    transform: translateX(-50%) translateY(18px);
+    background: rgba(20, 23, 26, 0.95);
     color: #fff;
     padding: 10px 16px;
     border-radius: 999px;
@@ -1113,13 +1381,23 @@
     z-index: 999;
     opacity: 0;
     pointer-events: none;
-    transition: all 0.22s ease;
+    transition: opacity 0.2s ease, transform 0.2s ease;
     max-width: 92vw;
     text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
   }
   #toastMsg.show {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
+  }
+
+  /* Reduced Motion (접근성) */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   /* Responsive */
@@ -1129,17 +1407,21 @@
     }
   }
   @media (max-width: 680px) {
-    .wrap { padding: 0 10px; }
-    .brand-title { font-size: 13.5px; }
+    .wrap { padding: 0 12px; }
+    .card { padding: 14px; }
+    .preview-header { padding: 11px 14px; }
+    .preview-body { padding: 12px 14px 14px; }
+    .brand-title { font-size: 14px; }
     #stickyTopBar.is-expanded .summary-badges { display: none; }
-    .top-act-btn { padding: 4px 7px; font-size: 11px; }
-    .menu-row { grid-template-columns: 74px minmax(0, 1fr); }
-    .menu-label { padding: 5px; font-size: 11px; }
+    .top-act-btn { padding: 4px 8px; font-size: 11.5px; }
+    .menu-row { grid-template-columns: 76px minmax(0, 1fr); }
+    .menu-label { padding: 5px 6px; font-size: 11px; }
     .submenu-line { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .submenu-tag { display: none; }
-    .menu-btn { padding: 4px 4px; font-size: 11px; min-height: 28px; }
+    .menu-btn { padding: 4px 5px; font-size: 11px; min-height: 29px; }
     .menu-btn .sub-txt { display: none; }
     .opt-card-grid { grid-template-columns: minmax(0, 1fr); }
+    .stage-box { padding: 6px; }
   }
   @media (max-width: 380px) {
     .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1147,6 +1429,7 @@
 </style>
 </head>
 <body>
+<a href="#mainContent" class="skip-link">본문 바로가기</a>
 
 <!-- =========================================================================
      최상단 고정 메뉴바: 1. 출력기기 -> 2. 인쇄방식 -> 3. 인쇄품질
@@ -1155,9 +1438,16 @@
   <div class="wrap">
     <div class="topbar-head">
       <div class="brand-area">
-        <span class="brand-logo">인</span>
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="8.2" cy="8.2" r="3.4" fill="#00AEEF"/>
+            <circle cx="15.8" cy="8.2" r="3.4" fill="#EC008C"/>
+            <circle cx="8.2" cy="15.8" r="3.4" fill="#FFF200"/>
+            <circle cx="15.8" cy="15.8" r="3.4" fill="#FFFFFF"/>
+          </svg>
+        </span>
         <h1 class="brand-title">종이·프린터 인쇄 미리보기 시뮬레이터</h1>
-        <div class="summary-badges">
+        <div class="summary-badges" aria-label="현재 선택 요약">
           <span class="summary-pill" id="badgePrinter">집에서 · 일반 컬러 잉크젯</span>
           <span class="summary-pill foil-pill hidden" id="badgeFoil">✨ 적박</span>
           <span class="summary-pill" id="badgeMode">배경 없이 바로 인쇄</span>
@@ -1168,8 +1458,8 @@
         <button type="button" class="top-act-btn warn-btn" data-action="setTab" data-val="caution">⚠️ 주의사항</button>
         <button type="button" class="top-act-btn rgb-btn" data-action="setTab" data-val="rgbcmyk">🌈 색상원</button>
         <button type="button" class="top-act-btn preview-btn" data-action="scrollToPreview">▼ 미리보기</button>
-        <button type="button" class="top-act-btn is-active" data-action="togglePin" id="btnTogglePin">📌 고정중</button>
-        <button type="button" class="top-act-btn" data-action="toggleTopBar" id="btnToggleTopBar">메뉴 접기 ▲</button>
+        <button type="button" class="top-act-btn is-active" data-action="togglePin" id="btnTogglePin" aria-pressed="true">📌 고정중</button>
+        <button type="button" class="top-act-btn" data-action="toggleTopBar" id="btnToggleTopBar" aria-expanded="true" aria-controls="topBarBody">메뉴 접기 ▲</button>
       </div>
     </div>
 
@@ -1253,25 +1543,25 @@
 <!-- =========================================================================
      본문 영역
      ========================================================================= -->
-<main class="main-wrap">
+<main id="mainContent" class="main-wrap">
   <div class="wrap">
     <div id="topTabAnchor" class="anchor-target"></div>
 
     <!-- 상단 5개 메인 탭 -->
-    <nav class="main-tabs" aria-label="메인 메뉴">
-      <button type="button" class="tab-btn is-active" data-action="setTab" data-val="sim">1. 🖨️ 인쇄 시뮬레이터</button>
-      <button type="button" class="tab-btn" data-action="setTab" data-val="rgbcmyk">2. 🌈 RGB vs CMYK 색상원</button>
-      <button type="button" class="tab-btn" data-action="setTab" data-val="caution">3. ⚠️ 주의사항 · PDF/AI 테스트기 · 저작권</button>
-      <button type="button" class="tab-btn" data-action="setTab" data-val="swatch">4. 🎨 글씨색·박 35종 비교표</button>
-      <button type="button" class="tab-btn" data-action="setTab" data-val="compare">5. ⚖️ 가정용 vs 인쇄소 비교표</button>
+    <nav class="main-tabs" role="tablist" aria-label="메인 메뉴">
+      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="tab-sim" data-action="setTab" data-val="sim">1. 🖨️ 인쇄 시뮬레이터</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-rgbcmyk" data-action="setTab" data-val="rgbcmyk">2. 🌈 RGB vs CMYK 색상원</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-caution" data-action="setTab" data-val="caution">3. ⚠️ 주의사항 · PDF/AI 테스트기 · 저작권</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-swatch" data-action="setTab" data-val="swatch">4. 🎨 글씨색·박 35종 비교표</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-compare" data-action="setTab" data-val="compare">5. ⚖️ 가정용 vs 인쇄소 비교표</button>
     </nav>
 
     <!-- =====================================================================
          TAB 1: 인쇄 시뮬레이터 (위쪽 1~6단계 옵션 + 최하단 반반 비교 미리보기)
          ===================================================================== -->
-    <section id="tab-sim">
+    <section id="tab-sim" role="tabpanel">
       <!-- 빠른 체험 시나리오 -->
-      <div class="card">
+      <div class="scenario-card">
         <h2 class="card-title">⚡ 클릭 한 번으로 비교하는 빠른 체험 시나리오</h2>
         <div class="scenario-bar">
           <button type="button" class="scenario-btn" data-action="preset" data-val="black_fail">1. 검은 색지+빨간 글씨 (가정용 실패)</button>
@@ -1372,7 +1662,7 @@
               직접 배경색 고르기
               <input type="color" id="customBgColor" value="#111827">
             </label>
-            <span id="bgCmykInfo" style="color:var(--muted);font-weight:600;">CMYK 계산</span>
+            <span id="bgCmykInfo" class="tnum" style="color:var(--muted);font-weight:600;">CMYK 계산</span>
           </div>
         </div>
       </div>
@@ -1399,7 +1689,7 @@
             직접 글씨색 고르기
             <input type="color" id="customInkColor" value="#dc2626">
           </label>
-          <span id="inkCmykInfo" style="color:var(--muted);font-weight:700;">RGB / CMYK 정보</span>
+          <span id="inkCmykInfo" class="tnum" style="color:var(--muted);font-weight:700;">RGB / CMYK 정보</span>
         </div>
       </div>
 
@@ -1432,7 +1722,7 @@
             </select>
           </div>
           <div class="field-box">
-            <label for="rngSize">제목 크기: <span id="lblSize">40</span>px</label>
+            <label for="rngSize">제목 크기: <span id="lblSize" class="tnum">40</span>px</label>
             <input type="range" id="rngSize" min="22" max="58" value="40">
           </div>
         </div>
@@ -1443,22 +1733,26 @@
       </div>
 
       <!-- ===================================================================
-           최하단 미리보기 & 원본 vs 인쇄본 반반 비교 섹션
+           최하단 미리보기 & 원본 vs 인쇄본 반반 비교 섹션 (인쇄 감리 라이트테이블)
            =================================================================== -->
       <div id="previewSection" class="preview-shell anchor-target">
-        <div class="card-title" style="margin-bottom:8px;">
-          <span>🔍 최종 인쇄 미리보기 · 모니터 원본 파일 vs 실제 인쇄본 비교</span>
+        <div class="preview-header">
+          <h2 class="preview-header-title">
+            <span class="crop-mark" aria-hidden="true"></span>
+            <span>최종 인쇄 미리보기 · 모니터 원본(RGB) vs 실제 인쇄본 비교</span>
+          </h2>
           <span class="badge badge-info" id="previewStatusSummary">실시간 반영중</span>
         </div>
 
+        <div class="preview-body">
         <!-- 미리보기 보면서 바로 조절하는 빠른 리모컨 -->
         <div class="quick-remote">
           <div class="remote-item">
-            <label>출력기기</label>
+            <label for="remPrinter">출력기기</label>
             <select id="remPrinter"></select>
           </div>
           <div class="remote-item">
-            <label>인쇄품질</label>
+            <label for="remQuality">인쇄품질</label>
             <select id="remQuality">
               <option value="draft">빠른 절약</option>
               <option value="standard">표준 일반</option>
@@ -1466,7 +1760,7 @@
             </select>
           </div>
           <div class="remote-item">
-            <label>1. 코팅/광택</label>
+            <label for="remCoating">1. 코팅/광택</label>
             <select id="remCoating">
               <option value="uncoated">코팅 없음</option>
               <option value="matte">무광 사진용지</option>
@@ -1475,7 +1769,7 @@
             </select>
           </div>
           <div class="remote-item">
-            <label>2. 종이 결</label>
+            <label for="remTexture">2. 종이 결</label>
             <select id="remTexture">
               <option value="smooth">매끈한 결</option>
               <option value="kraft">크라프트 결</option>
@@ -1484,19 +1778,19 @@
             </select>
           </div>
           <div class="remote-item">
-            <label>3. 실제 종이색</label>
+            <label for="remPaper">3. 실제 종이색</label>
             <select id="remPaper"></select>
           </div>
           <div class="remote-item">
-            <label>4. 배경색 채우기</label>
+            <label for="remBg">4. 배경색 채우기</label>
             <select id="remBg"></select>
           </div>
           <div class="remote-item">
-            <label>5. 글씨색 / 박</label>
+            <label for="remInk">5. 글씨색 / 박</label>
             <select id="remInk"></select>
           </div>
           <div class="remote-item">
-            <label>6. 글씨 두께</label>
+            <label for="remWeight">6. 글씨 두께</label>
             <select id="remWeight">
               <option value="300">얇게 (300)</option>
               <option value="500">보통 (500)</option>
@@ -1514,12 +1808,12 @@
             <button type="button" class="tool-btn" data-action="setViewMode" data-val="print">🖨️ 인쇄본만 크게</button>
           </div>
           <div class="btn-group">
-            <button type="button" class="tool-btn" data-action="toggleZoom" id="btnZoom">🔍 2배 질감 확대: 끄기</button>
-            <div class="slider-inline">
+            <button type="button" class="tool-btn" data-action="toggleZoom" id="btnZoom" aria-pressed="false">🔍 2배 질감 확대: 끄기</button>
+            <label class="slider-inline" for="rngTilt">
               <span>💡 빛 각도</span>
-              <input type="range" id="rngTilt" min="-45" max="45" value="15" style="width:90px;">
-              <span id="lblTilt">15°</span>
-            </div>
+              <input type="range" id="rngTilt" min="-45" max="45" value="15" style="width:90px;" aria-label="빛 반사 각도">
+              <span id="lblTilt" class="tnum">15°</span>
+            </label>
           </div>
         </div>
 
@@ -1532,13 +1826,13 @@
               <span class="split-tag left">💻 모니터 원본 파일 (RGB)</span>
               <span class="split-tag right" id="splitRightLabel">🖨️ 실제 인쇄본 예상</span>
               <div class="split-divider" id="simSplitLine" style="left:50%;">
-                <div class="split-handle">◀▶</div>
+                <div class="split-handle" aria-hidden="true">◀▶</div>
               </div>
             </div>
           </div>
           <div class="split-controls">
-            <span style="font-size:12px;font-weight:800;">비교 위치</span>
-            <input type="range" id="rngSimSplit" min="0" max="100" value="50">
+            <label for="rngSimSplit" style="font-size:12px;font-weight:800;">비교 위치</label>
+            <input type="range" id="rngSimSplit" min="0" max="100" value="50" aria-label="원본과 인쇄본 비교 위치">
             <button type="button" class="tool-btn" data-action="setSplitPos" data-val="100">원본 100%</button>
             <button type="button" class="tool-btn" data-action="setSplitPos" data-val="50">50:50 반반</button>
             <button type="button" class="tool-btn" data-action="setSplitPos" data-val="0">인쇄본 100%</button>
@@ -1565,12 +1859,13 @@
         <!-- 실시간 진단 리포트 -->
         <div id="diagSummaryBanner" class="inline-notice notice-info" style="margin-top:12px;"></div>
 
-        <h3 style="margin:14px 0 4px;font-size:14px;">📝 글씨·발색·질감 인쇄 진단 (4항목)</h3>
+        <h3 class="diag-section-title">📝 글씨·발색·질감 인쇄 진단 (4항목)</h3>
         <div class="diag-grid" id="textDiagGrid"></div>
 
         <div id="bgDiagSection" class="hidden">
-          <h3 style="margin:16px 0 4px;font-size:14px;">🎨 배경색 통째로 인쇄 진단 (4항목)</h3>
+          <h3 class="diag-section-title">🎨 배경색 통째로 인쇄 진단 (4항목)</h3>
           <div class="diag-grid" id="bgDiagGrid"></div>
+        </div>
         </div>
       </div>
     </section>
@@ -1627,12 +1922,12 @@
               <div class="diag-card" style="text-align:center;">
                 <div id="wheelRgbBox" style="height:68px;border-radius:8px;border:1px solid rgba(0,0,0,.15);margin-bottom:6px;"></div>
                 <strong>💻 화면 원본 (RGB)</strong>
-                <div id="wheelRgbText" style="font-size:12px;color:var(--muted);margin-top:2px;">#00FF66</div>
+                <div id="wheelRgbText" class="tnum" style="font-size:12px;color:var(--muted);margin-top:2px;">#00FF66</div>
               </div>
               <div class="diag-card" style="text-align:center;">
                 <div id="wheelCmykBox" style="height:68px;border-radius:8px;border:1px solid rgba(0,0,0,.15);margin-bottom:6px;"></div>
                 <strong>🖨️ 실제 인쇄 예상 (CMYK)</strong>
-                <div id="wheelCmykText" style="font-size:12px;color:var(--muted);margin-top:2px;">C78 M0 Y88 K0</div>
+                <div id="wheelCmykText" class="tnum" style="font-size:12px;color:var(--muted);margin-top:2px;">C78 M0 Y88 K0</div>
               </div>
             </div>
             <div id="wheelVerdict" class="inline-notice notice-warn" style="margin-top:10px;"></div>
@@ -1741,7 +2036,7 @@
               </div>
               <div class="field-box">
                 <label for="aiApiKey">API 키 입력</label>
-                <input type="password" id="aiApiKey" placeholder="AIza... 또는 sk-...">
+                <input type="password" id="aiApiKey" placeholder="AIza… 또는 sk-…" autocomplete="off" spellcheck="false">
               </div>
               <div class="field-box">
                 <label for="aiPrompt">그림 설명 (프롬프트)</label>
@@ -1778,8 +2073,8 @@
             </div>
           </div>
           <div class="split-controls">
-            <span style="font-size:12px;font-weight:800;">색빠짐 비교</span>
-            <input type="range" id="rngImgSplit" min="0" max="100" value="50">
+            <label for="rngImgSplit" style="font-size:12px;font-weight:800;">색빠짐 비교</label>
+            <input type="range" id="rngImgSplit" min="0" max="100" value="50" aria-label="업로드 이미지 RGB와 CMYK 비교 위치">
             <button type="button" class="tool-btn" data-action="setImgSplit" data-val="50">50:50</button>
           </div>
           <div class="diag-grid" id="uploadDiagGrid"></div>
@@ -2010,6 +2305,11 @@
         </div>
       </div>
     </section>
+
+    <footer class="site-footer">
+      <span>종이·프린터 인쇄 미리보기 시뮬레이터 · 브라우저 로컬 연산 (업로드 파일은 서버로 전송되지 않습니다)</span>
+      <span>실제 인쇄 전 소량 샘플 교정을 권장합니다</span>
+    </footer>
   </div>
 </main>
 
@@ -3308,10 +3608,13 @@
     topBar.classList.toggle('is-expanded', state.topBarOpen);
     topBar.classList.toggle('is-unpinned', !state.topBarPinned);
     document.getElementById('topBarBody').classList.toggle('is-collapsed', !state.topBarOpen);
-    document.getElementById('btnToggleTopBar').textContent = state.topBarOpen ? '메뉴 접기 ▲' : '메뉴 펼치기 ▼';
+    var toggleBarBtn = document.getElementById('btnToggleTopBar');
+    toggleBarBtn.textContent = state.topBarOpen ? '메뉴 접기 ▲' : '메뉴 펼치기 ▼';
+    toggleBarBtn.setAttribute('aria-expanded', state.topBarOpen ? 'true' : 'false');
     var pinBtn = document.getElementById('btnTogglePin');
     pinBtn.classList.toggle('is-active', state.topBarPinned);
     pinBtn.textContent = state.topBarPinned ? '📌 고정중' : '📌 고정해제';
+    pinBtn.setAttribute('aria-pressed', state.topBarPinned ? 'true' : 'false');
 
     document.getElementById('badgePrinter').textContent = p.short;
     var foilBadge = document.getElementById('badgeFoil');
@@ -3349,13 +3652,20 @@
     });
 
     // 2. 메인 탭 전환
-    ['sim', 'rgbcmyk', 'caution', 'swatch', 'compare'].forEach(function(t) {
+    var validTabs = ['sim', 'rgbcmyk', 'caution', 'swatch', 'compare'];
+    if (validTabs.indexOf(state.tab) === -1) state.tab = 'sim';
+    validTabs.forEach(function(t) {
       var sec = document.getElementById('tab-' + t);
       if (sec) sec.classList.toggle('hidden', state.tab !== t);
     });
     document.querySelectorAll('.tab-btn').forEach(function(b) {
-      b.classList.toggle('is-active', b.getAttribute('data-val') === state.tab);
+      var active = b.getAttribute('data-val') === state.tab;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
     });
+    if (window.location.hash !== '#' + state.tab && !(state.tab === 'sim' && !window.location.hash)) {
+      try { window.history.replaceState(null, '', '#' + state.tab); } catch (err) {}
+    }
 
     // 3. 1단계(코팅) & 2단계(종이 결 자동 잠금 연동)
     var isPhotoCoated = state.coating !== 'uncoated';
@@ -3434,6 +3744,7 @@
     });
     var zBtn = document.getElementById('btnZoom');
     zBtn.classList.toggle('is-active', state.zoom2x);
+    zBtn.setAttribute('aria-pressed', state.zoom2x ? 'true' : 'false');
     zBtn.textContent = '🔍 2배 질감 확대: ' + (state.zoom2x ? '켜짐' : '끄기');
     document.getElementById('lblTilt').textContent = state.tiltAngle + '°';
 
@@ -3785,13 +4096,24 @@
   }
 
   /* 초기화 */
+  function readTabFromHash() {
+    var h = (window.location.hash || '').replace(/^#/, '');
+    var validTabs = ['sim', 'rgbcmyk', 'caution', 'swatch', 'compare'];
+    if (validTabs.indexOf(h) !== -1) state.tab = h;
+  }
+
   function init() {
+    readTabFromHash();
     buildStaticControls();
     bindInputs();
     bindStageDrag('simSplitStage', function(pct) { state.splitPos = pct; applySimSplitClip(); });
     bindStageDrag('imgSplitStage', function(pct) { state.imgSplitPos = pct; applyImgSplitClip(); });
     bindWheelDrag();
     window.addEventListener('resize', syncStickyHeight);
+    window.addEventListener('hashchange', function() {
+      readTabFromHash();
+      renderAll();
+    });
     renderAll();
   }
 
